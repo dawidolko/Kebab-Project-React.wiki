@@ -1,0 +1,1 @@
+A modern, responsive kebab website built with React, offering a rich user experience for browsing meals and ordering online. Includes dynamic features and detailed menu sections.
