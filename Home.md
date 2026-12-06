@@ -1,71 +1,36 @@
-# Kebab Project React
+# Kebab House
 
-[![Build](https://img.shields.io/github/actions/workflow/status/dawidolko/Kebab-Project-React/Build.yml?label=build&logo=github)](https://github.com/dawidolko/Kebab-Project-React/actions)
-[![License](https://img.shields.io/github/license/dawidolko/Kebab-Project-React)](https://github.com/dawidolko/Kebab-Project-React/blob/main/LICENSE)
-[![Stars](https://img.shields.io/github/stars/dawidolko/Kebab-Project-React?style=social)](https://github.com/dawidolko/Kebab-Project-React/stargazers)
+Kebab House is a demo restaurant page built with React 17 and styled-components: a kebab menu, a desserts menu and a cart panel with live totals. There is no backend; the cart lives in a React context in memory.
 
-## Overview
+The production build is prerendered to static HTML and published to GitHub Pages.
 
-A modern restaurant website for a kebab shop built with React, featuring online menu, ordering system, and customer reviews. This single-page application provides an engaging user experience with interactive menu browsing, customizable orders, and seamless navigation for food delivery services.
+**Live demo:** https://kebab.dawidolko.pl
 
-### Key Features
+## Features
 
-- 🍖 **Interactive Menu** - Browse kebabs and other dishes
-- 🛒 **Online Ordering** - Add items to cart and checkout
-- 🎨 **Modern Design** - Appetizing food presentation
-- 📱 **Responsive Layout** - Mobile-optimized experience
-- ⭐ **Customer Reviews** - Ratings and testimonials
-- 🕐 **Opening Hours** - Business information display
-- 📍 **Location Map** - Restaurant address integration
-- 💳 **Order Management** - Track and manage orders
+- One-page layout: hero, kebab menu (`#menu`), featured section, desserts menu (`#desserts`), footer
+- Menu driven by [src/components/Products/data.js](https://github.com/dawidolko/Kebab-Project-React/blob/main/src/components/Products/data.js) (two lists of three items)
+- Cart button in the navbar with an item count badge; the cart panel opens on every "add", lists items with +, - and remove buttons, shows the total and has "Clear cart"
+- Cart panel closes on Escape (focus returns to the cart button) or on a click outside
+- Mobile sidebar navigation, skip link to `#main-content`
+- Service worker with an offline fallback and an "Install app" button (`public/sw.js`, `public/pwa.js`)
+- Accessibility panel (text size, contrast, font, motion)
 
-## Technology Stack
+## Tech stack
 
-- **React** - Frontend framework
-- **JavaScript** - Core programming language
-- **CSS3** - Styling and animations
-- **React Router** - Navigation
-- **Context API** - State management
-- **HTML5** - Markup structure
+From [package.json](https://github.com/dawidolko/Kebab-Project-React/blob/main/package.json):
 
-## Project Structure
+- React 17, react-dom 17, react-scripts 5.0.1 (Create React App)
+- styled-components 5, react-icons 3, react-router-dom 5
+- gh-pages 6, cross-env 7, playwright-core (prerender step)
+- Testing Library (jest-dom, react, user-event) via `react-scripts test`
 
-```
-Kebab-Project-React/
-├── src/
-│   ├── components/
-│   ├── pages/
-│   ├── context/
-│   ├── styles/
-│   └── assets/
-├── public/
-└── README.md
-```
+Fonts: Kanit under the SIL Open Font License, see [CREDITS.md](https://github.com/dawidolko/Kebab-Project-React/blob/main/CREDITS.md). Code licence: MIT ([LICENSE](https://github.com/dawidolko/Kebab-Project-React/blob/main/LICENSE)).
 
-## Quick Start
+## Pages
 
-```bash
-# Clone repository
-git clone https://github.com/dawidolko/Kebab-Project-React.git
-
-# Navigate to project
-cd Kebab-Project-React
-
-# Install dependencies
-npm install
-
-# Run development server
-npm start
-
-# Build for production
-npm run build
-```
-
-## Author
-
-**Dawid Olko**
-- GitHub: https://github.com/dawidolko
-
-## License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
+- [[Getting Started|Getting-Started]]
+- [[Architecture]]
+- [[Deployment]]
+- [[FAQ]]
+- [[Support]]
