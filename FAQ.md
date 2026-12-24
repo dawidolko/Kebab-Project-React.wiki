@@ -20,7 +20,7 @@ There is no `engines` pin. The workflow builds on Node 22; the README says 16 or
 
 The cart is only in React state (`CartContext`). Nothing is saved to `localStorage`.
 
-### The README mentions routing and a sliding cart sidebar. Where are they?
+### Where are the routes, and what is the `Sidebar` component?
 
 `App.js` wraps the page in a `BrowserRouter` but defines no routes; it is one page with anchor links (`#menu`, `#desserts`). The `Sidebar` component is the mobile navigation menu. The cart is a panel that opens from the cart button in the navbar.
 
