@@ -1,33 +1,43 @@
 # FAQ
 
-### `npm run build` fails with a browser launch error.
+### Can I order a kebab?
+No. The restaurant is invented. The order ends as a receipt on the screen, nothing is sent and nothing is paid.
 
-The build ends with `node scripts/prerender.mjs`, which uses `playwright-core` and launches the installed Google Chrome (`channel: "chrome"`). Install Chrome or set `CHROME_PATH` to a Chrome or Chromium binary. `npm start` does not need a browser.
+### Where does the price come from?
+From the three kebabs on the menu. The rule and examples are in [[Kebab Builder|Kebab-Builder]].
 
-### The build fails with "has 0 h1 elements".
+### Why are there no allergens?
+The menu data has none, and guessing them could hurt somebody. The site says so.
 
-The prerender step checks that the rendered page has exactly one `<h1>` and exits with an error otherwise. Keep a single `<h1>` if you change the hero.
+### `npm run build` fails with a browser error.
+The build ends with `scripts/prerender.mjs`, which opens the pages in a headless Chrome. Install Google Chrome or set `CHROME_PATH` to a Chrome or Chromium binary. `npm start` does not need a browser.
 
-### Which Node version should I use?
+### The build says that a page "has 0 h1 elements".
+Every page must have exactly one `<h1>`. Check the page named in the message.
 
-There is no `engines` pin. The workflow builds on Node 22; the README says 16 or newer. The scripts set `--openssl-legacy-provider` because the webpack inside react-scripts needs it on Node 17 and later.
+### `npm run check:build` says that a drawing is out of date.
+The code in `src/drawing` changed and the files in `public/drawings` did not. Run `npm run drawings` and build again.
 
-### Why does `npm test` fail?
+### `npm run check:build` says "no share picture".
+Every page in `src/routes.js` needs a picture in `public/og`. Run `OG_IMAGES=1 npm run build`.
 
-`src/App.test.js` is the Create React App placeholder that looks for a "learn react" link, and this app renders no such text. Replace it with a real test.
+### Which Node version?
+22.18 or newer, as `engines` in `package.json` says. The workflow uses Node.js 24.
 
-### Why is my cart empty after a reload?
+### Is my cart kept after a reload?
+Yes, since version 2.0.0. It stays in the `localStorage` of the browser. A damaged line or a dish that left the menu is dropped when the cart is read.
 
-The cart is only in React state (`CartContext`). Nothing is saved to `localStorage`.
+### Where did the photographs go?
+They were removed in version 2.0.0. Some showed another dish than the one they stood for, and one had the watermark of a picture bank. Everything is drawn by the code now.
 
-### The README mentions routing and a sliding cart sidebar. Where are they?
+### What happened to `npm run publish`?
+It was removed together with `gh-pages`. The workflow publishes the site, see [[Deployment]].
 
-`App.js` wraps the page in a `BrowserRouter` but defines no routes; it is one page with anchor links (`#menu`, `#desserts`). The `Sidebar` component is the mobile navigation menu. The cart is a panel that opens from the cart button in the navbar.
+### Does the site use styled-components?
+Not since version 2.0.0. The styles are plain CSS in `src/styles`, with variables for both themes.
 
-### `.env` is in `.gitignore`, but it is committed.
+### Can the site be read without JavaScript?
+The menu and the guides can, because they arrive as finished HTML. The builder and the cart need scripts.
 
-Git keeps tracking a file once it has been committed, whatever `.gitignore` says. It only holds the two build flags `INLINE_RUNTIME_CHUNK` and `GENERATE_SOURCEMAP`. Do not put secrets there.
-
-### Does `npm run publish` keep the custom domain?
-
-The `CNAME` file sits at the repo root, not in `public/`, so it is not copied into `build/` and the `gh-pages` branch will not contain it. The live site is deployed by the Actions workflow instead (see [[Deployment]]).
+### Which languages are available?
+Only English.
