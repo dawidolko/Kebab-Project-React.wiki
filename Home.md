@@ -1,5 +1,7 @@
 # Kebab House
 
+![Kebab House: a picture of the project above a band with its logo, its name and kebab.dawidolko.pl](https://raw.githubusercontent.com/wiki/dawidolko/Kebab-Project-React/images/banner.jpg)
+
 Kebab House is a demo restaurant page built with React 17 and styled-components: a kebab menu, a desserts menu and a cart panel with live totals. There is no backend; the cart lives in a React context in memory.
 
 The production build is prerendered to static HTML and published to GitHub Pages.
@@ -15,6 +17,8 @@ The production build is prerendered to static HTML and published to GitHub Pages
 - Mobile sidebar navigation, skip link to `#main-content`
 - Service worker with an offline fallback and an "Install app" button (`public/sw.js`, `public/pwa.js`)
 - Accessibility panel (text size, contrast, font, motion)
+
+![Kebab on a desktop screen](https://raw.githubusercontent.com/dawidolko/Kebab-Project-React/main/docs/readme/desktop.webp)
 
 ## Tech stack
 

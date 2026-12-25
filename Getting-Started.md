@@ -23,6 +23,8 @@ npm ci        # or npm install
 | `npm run publish` | `gh-pages -d build` (pushes `build/` to the `gh-pages` branch) |
 | `npm run eject` | Create React App eject (one-way) |
 
+<img src="https://raw.githubusercontent.com/dawidolko/Kebab-Project-React/main/docs/readme/mobile.webp" alt="Kebab on a phone" width="300">
+
 ## Lint
 
 There is no separate lint script. ESLint runs inside `react-scripts` with the `react-app` and `react-app/jest` configs from `package.json`.
